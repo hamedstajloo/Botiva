@@ -3,19 +3,27 @@
 ## 🚀 نصب (Ubuntu / Debian)
 
 ```bash
-sudo apt update && sudo apt install -y git curl unzip snapd &&
-sudo snap install go --classic &&
+echo "⏳ Installing BOTIVA..." &&
+sudo apt-get update -qq &&
+sudo apt-get install -y -qq git curl unzip snapd >/dev/null &&
+sudo snap install go --classic >/dev/null &&
 cd ~ && rm -rf botiva &&
-git clone https://github.com/hamedstajloo/Botiva.git botiva &&
-cd botiva && { [ ! -f botiva-tunnel-source.zip ] || unzip -o botiva-tunnel-source.zip; } &&
-cd "$(dirname "$(find . -name go.mod | head -1)")" &&
+git clone -q https://github.com/hamedstajloo/Botiva.git botiva &&
+cd botiva && unzip -oq botiva-tunnel-source.zip &&
+cd botiva-tunnel &&
 sudo env "PATH=$PATH:/snap/bin" bash install.sh
 ```
 
 اجرای منو:
 
 ```bash
-sudo botiva-manager
+sudo botiva
+```
+
+حذف:
+
+```bash
+sudo bash ~/botiva/botiva-tunnel/install.sh --uninstall
 ```
 
 ---
@@ -29,7 +37,7 @@ sudo botiva-manager
 ## 📄 License
 
 This project is licensed under the MIT License.  
-Based on WatTunnel (MIT). See LICENSE.
+Based on WatTunnel (MIT). See LICENSE inside the zip.
 
 ---
 
