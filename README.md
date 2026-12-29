@@ -3,10 +3,12 @@
 ## 🚀 نصب (Ubuntu / Debian)
 
 ```bash
-sudo apt update && sudo apt install -y git curl unzip snapd
-sudo snap install go --classic
-git clone https://github.com/USERNAME/REPO.git botiva
-cd botiva
+sudo apt update && sudo apt install -y git curl unzip snapd &&
+sudo snap install go --classic &&
+cd ~ && rm -rf botiva &&
+git clone https://github.com/hamedstajloo/Botiva.git botiva &&
+cd botiva && { [ ! -f botiva-tunnel-source.zip ] || unzip -o botiva-tunnel-source.zip; } &&
+cd "$(dirname "$(find . -name go.mod | head -1)")" &&
 sudo env "PATH=$PATH:/snap/bin" bash install.sh
 ```
 
@@ -14,12 +16,6 @@ sudo env "PATH=$PATH:/snap/bin" bash install.sh
 
 ```bash
 sudo botiva-manager
-```
-
-حذف:
-
-```bash
-sudo bash install.sh --uninstall
 ```
 
 ---
@@ -33,7 +29,7 @@ sudo bash install.sh --uninstall
 ## 📄 License
 
 This project is licensed under the MIT License.  
-Based on WatTunnel (MIT). See [LICENSE](LICENSE).
+Based on WatTunnel (MIT). See LICENSE.
 
 ---
 
